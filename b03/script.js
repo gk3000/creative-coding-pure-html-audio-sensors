@@ -1,7 +1,7 @@
 const sketch = (p) => {
 
   p.setup = () => {
-    p.createCanvas(800, 500)
+    p.createCanvas(p.windowWidth, p.windowHeight)
   }
 
   p.draw = () => {
@@ -49,6 +49,11 @@ const sketch = (p) => {
     p.circle(300, 0, 60)
     p.pop()
   }
+
+  p.windowResized = () => {
+    p.resizeCanvas(p.windowWidth, p.windowHeight)
+  }
+
 
 }
 

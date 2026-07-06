@@ -83,12 +83,17 @@ const sketch = (p) => {
   let particles = []
 
   p.setup = () => {
-    p.createCanvas(800, 500)
+    p.createCanvas(p.windowWidth, p.windowHeight)
   }
 
   p.draw = () => {
     particles = draw(p, particles)
   }
+
+  p.windowResized = () => {
+    p.resizeCanvas(p.windowWidth, p.windowHeight)
+  }
+
 }
 
 new p5(sketch, document.getElementById('sketch'))

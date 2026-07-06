@@ -5,7 +5,7 @@ const radius = 60
 const sketch = (p) => {
 
     p.setup = () => {
-        p.createCanvas(800, 500)
+        p.createCanvas(p.windowWidth, p.windowHeight)
     }
 
     p.draw = () => {
@@ -29,6 +29,10 @@ const sketch = (p) => {
         p.arc(400, 270, 80, 60, 0, p.PI)
     }
 
+          p.windowResized = () => {
+          p.resizeCanvas(p.windowWidth, p.windowHeight)
+        }
+        
 }
 
 

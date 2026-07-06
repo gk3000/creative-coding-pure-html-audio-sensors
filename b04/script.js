@@ -1,7 +1,7 @@
 const sketch = (p) => {
 
   p.setup = () => {
-    p.createCanvas(800, 500)
+    p.createCanvas(p.windowWidth, p.windowHeight)
 
     // Use a seed for a repeatable star map (try changing it)
     p.randomSeed(12)
@@ -26,6 +26,10 @@ const sketch = (p) => {
 
       p.circle(x, y, size)
     }
+  }
+
+  p.windowResized = () => {
+    p.resizeCanvas(p.windowWidth, p.windowHeight)
   }
 
 }

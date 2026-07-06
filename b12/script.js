@@ -23,7 +23,7 @@ const sketch = (p) => {
   let mic
 
   p.setup = () => {
-    p.createCanvas(800, 500)
+    p.createCanvas(p.windowWidth, p.windowHeight)
 
     mic = new p5.AudioIn()
     mic.start()
@@ -32,6 +32,11 @@ const sketch = (p) => {
   p.draw = () => {
     draw(p, mic)
   }
+
+  p.windowResized = () => {
+    p.resizeCanvas(p.windowWidth, p.windowHeight)
+  }
+
 }
 
 new p5(sketch, document.getElementById('sketch'))

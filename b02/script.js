@@ -1,7 +1,7 @@
 const sketch = (p) => {
 
   p.setup = () => {
-    p.createCanvas(800, 500)
+    p.createCanvas(p.windowWidth, p.windowHeight)
   }
 
   p.draw = () => {
@@ -55,6 +55,10 @@ const sketch = (p) => {
     p.text("LOST", p.width / 2, 420)
     p.textSize(26)
     p.text("IN SPACE", p.width / 2, 460)
+  }
+
+  p.windowResized = () => {
+    p.resizeCanvas(p.windowWidth, p.windowHeight)
   }
 
 }

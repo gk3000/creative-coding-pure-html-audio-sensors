@@ -35,7 +35,7 @@ const sketch = (p) => {
   let particles = []
 
   p.setup = () => {
-    p.createCanvas(800, 500)
+    p.createCanvas(p.windowWidth, p.windowHeight)
 
     for (let i = 0; i < 300; i++) {
       particles.push(new Particle(p))
@@ -50,6 +50,11 @@ const sketch = (p) => {
       particle.display()
     })
   }
+
+  p.windowResized = () => {
+    p.resizeCanvas(p.windowWidth, p.windowHeight)
+  }
+
 }
 
 new p5(sketch, document.getElementById('sketch'))
