@@ -9,11 +9,11 @@ class GalaxyParticle {
 
     this.angle = p.random(0, p.TWO_PI)
 
-    this.radius = p.random(40, 260)
+    this.radius = p.random(40, p.height)
 
     this.orbitSpeed = p.random(0.002, 0.015)
 
-    this.size = p.map(treble, 0, 255, 2, 10)
+    this.size = p.map(treble, 0, 255, 2, 30)
 
     this.life = 255
     this.fadeSpeed = p.random(1, 3)
@@ -69,7 +69,7 @@ const draw = (p, particles, fft, mic) => {
     particles.push(new GalaxyParticle(p, treble))
   }
 
-  const coreSize = p.map(bass, 0, 255, 20, 500)
+  const coreSize = p.map(bass, 0, 255, 20, p.width*0.6)
 
   p.noStroke()
   p.fill(120, 180, 255, 100)
